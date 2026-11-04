@@ -2,7 +2,7 @@
 
 An agent skill that stress-tests business decisions by interviewing you relentlessly — pricing changes, go-to-market plans, hiring, vendor switches, partnerships, fundraising, org changes — until you and the agent share a clear, scrutinized understanding. It ends with a decision memo.
 
-It's a business-focused adaptation of Matt Pocock's [`grill-me` / `grilling`](https://github.com/mattpocock/skills) skill.
+> **This is a modified version of Matt Pocock's [`grill-me`](https://github.com/mattpocock/skills/tree/main/skills/productivity/grill-me) skill** from [mattpocock/skills](https://github.com/mattpocock/skills). The original grills you about software plans; this version adapts it to business decisions. All credit for the original idea and approach goes to Matt Pocock.
 
 ## What's different from the original
 
@@ -28,6 +28,12 @@ Manually: copy the `grill-me-business/` folder into your agent's skills director
 > Grill me: should we raise prices for existing customers in Q1?
 
 The agent opens with a short summary of what it researched, then asks questions in numbered rounds, each with a recommended answer. Reply briefly (e.g. "Q1 yes, Q2 no — keep annual billing"). When you confirm you're aligned, it writes the decision memo.
+
+## Credits & original
+
+- Original skill: [`grill-me`](https://github.com/mattpocock/skills/tree/main/skills/productivity/grill-me) (and the related [`grilling`](https://github.com/mattpocock/skills/tree/main/skills/productivity/grilling) skill) by [Matt Pocock](https://github.com/mattpocock)
+- Original repository: [github.com/mattpocock/skills](https://github.com/mattpocock/skills)
+- `grill-me-business` is a derivative work: the interview loop (relentless questioning, one decision branch at a time, recommended answers) comes from the original. The business-specific research step, decision tree, grilling rules and decision memo were added here.
 
 ## License
 
