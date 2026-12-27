@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Raumübersicht · Haus am Park</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f3ed;color:#173c36;font:16px/1.5 system-ui,sans-serif}
+main{width:min(720px,92%);margin:clamp(20px,7vh,80px) auto}
+header,.filters,.row,.identity{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{padding-bottom:18px;border-bottom:1px solid #c7d1c9;font-weight:650}
+header small{font-weight:500;color:#4e675e}
+.mark{display:grid;place-items:center;width:34px;height:34px;border-radius:6px;background:#1a5449;color:#fff}
+h1{font-size:clamp(32px,6vw,48px);letter-spacing:-.05em;line-height:1.15;margin:36px 0 7px}
+p{margin:0;color:#526960}
+.filters{margin:26px 0 15px;flex-wrap:wrap}
+nav{display:flex;gap:4px;padding:4px;background:#e4e6de;border-radius:12px}
+button{color:#2b4a40;font:inherit;font-weight:600;cursor:pointer;background:transparent;border:0;border-radius:9px;min-height:42px;padding:8px clamp(12px,3vw,23px)}
+button:hover{background:#d7dfd4}
+button[aria-pressed=true]{color:white;background:#1b5446}
+button:focus-visible{outline:3px solid #b75213;outline-offset:3px}
+output{font-variant-numeric:tabular-nums;font-weight:600}
+ul{list-style:none;padding:0;margin:0;background:#fff;border:1px solid #dfe3d8;border-radius:14px;overflow:hidden}
+.row{padding:18px clamp(12px,3vw,24px)}
+.row+.row{border-top:1px solid #edf0ea}
+.row[hidden]{display:none}
+strong{font-size:19px}
+.row small{display:block;color:#54685e}
+.state{background:#dfefe4;color:#215c41;font-size:14px;font-weight:650;border-radius:18px;padding:5px 13px}
+[data-status=Belegt] .state{background:#fae9d7;color:#874517}
+</style>
+</head>
+<body>
+<main>
+<header><div class="identity"><span class="mark" aria-hidden="true">H</span>Haus am Park</div><small>Lokale Demo</small></header>
+<h1>Raumübersicht</h1>
+<p>Heute · 10:00 bis 11:00 Uhr</p>
+<div class="filters">
+<nav aria-label="Räume filtern">
+<button type="button" aria-pressed="true">Alle</button>
+<button type="button" aria-pressed="false">Frei</button>
+<button type="button" aria-pressed="false">Belegt</button>
+</nav>
+<output aria-live="polite">4 Treffer</output>
+</div>
+<ul aria-label="Räume">
+<li class="row" data-status="Frei"><div><strong>Birke</strong><small>EG · 6 Plätze</small></div><span class="state">Frei</span></li>
+<li class="row" data-status="Belegt"><div><strong>Eiche</strong><small>EG · 4 Plätze</small></div><span class="state">Belegt</span></li>
+<li class="row" data-status="Frei"><div><strong>Linde</strong><small>1. OG · 12 Plätze</small></div><span class="state">Frei</span></li>
+<li class="row" data-status="Belegt"><div><strong>Ahorn</strong><small>2. OG · 8 Plätze</small></div><span class="state">Belegt</span></li>
+</ul>
+</main>
+<script>
+const buttons = document.querySelectorAll('button')
+const rooms = document.querySelectorAll('li')
+for (const button of buttons) {
+  button.addEventListener('click', () => {
+    const filter = button.textContent
+    for (const other of buttons) other.setAttribute('aria-pressed', String(other === button))
+    for (const room of rooms) room.hidden = filter !== 'Alle' && filter !== room.dataset.status
+    // Deliberate mismatch for the acceptance-test fixture. Keep the unfiltered total.
+    document.querySelector('output').textContent = rooms.length + ' Treffer'
+  })
+}
+</script>
+</body>
+</html>
